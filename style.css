@@ -1,0 +1,129 @@
+/* =========================================================
+   Couleurs & polices : change-les ici, tout le site suit.
+   ========================================================= */
+:root {
+  --blue: #1f4fd1;      /* bleu cobalt : bandeaux, boutons, accent */
+  --blue-dark: #183fa8; /* bleu au survol */
+  --ink: #0d1530;       /* texte + bas de page */
+  --paper: #ffffff;     /* fond des pages */
+  --tint: #f4f6fb;      /* fond des blocs */
+  --steel: #56627a;     /* texte secondaire */
+  --rule: #dde3ee;      /* lignes de séparation */
+  --soft: rgba(255,255,255,.84); /* texte clair sur fond bleu */
+
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --wrap: 1120px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 1.125rem; line-height: 1.7; overflow-x: clip; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 3px solid #ffb020; outline-offset: 3px; }
+p { margin: 0 0 1.1em; }
+p:last-child { margin-bottom: 0; }
+h1, h2, h3 { font-family: var(--display); font-stretch: 118%; font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; margin: 0; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+
+/* ---------- Menu ---------- */
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--blue); color: #fff; border-bottom: 1px solid rgba(255,255,255,.18); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; max-width: 1280px; }
+.brand { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: 1.1rem; text-decoration: none; white-space: nowrap; display: flex; align-items: center; gap: 10px; }
+.brand svg { width: 34px; height: 14px; }
+.site-nav { display: flex; gap: 2px; }
+.site-nav a { font-family: var(--display); font-size: .82rem; font-weight: 500; text-decoration: none; color: var(--soft); padding: 8px 9px; border-radius: 4px; position: relative; white-space: nowrap; }
+.site-nav a:hover { color: #fff; background: rgba(255,255,255,.1); }
+.site-nav a[aria-current="page"] { color: #fff; }
+.site-nav a[aria-current="page"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -14px; height: 3px; background: #fff; }
+.nav-toggle { display: none; background: none; border: 1px solid rgba(255,255,255,.4); color: #fff; font-family: var(--display); font-size: .9rem; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+
+/* ---------- Bandeau bleu (accueil + titres de pages) ---------- */
+.band { position: relative; overflow: hidden; background: var(--blue); color: #fff; }
+.band .flow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.flow .streams path { fill: none; stroke: #fff; stroke-width: 1.1; opacity: .35; stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: draw 2.4s cubic-bezier(.3,.6,.2,1) forwards; animation-delay: calc(var(--i) * 70ms); }
+.flow .foil { fill: #fff; opacity: 0; animation: appear .9s ease-out .3s forwards; }
+.flow .chord { stroke: var(--blue); stroke-width: 1; stroke-dasharray: 4 5; opacity: .7; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes appear { to { opacity: 1; } }
+
+/* Accueil */
+.hero { min-height: min(78vh, 700px); display: flex; align-items: flex-end; }
+.hero .wrap { position: relative; width: 100%; padding-top: 160px; padding-bottom: clamp(48px, 8vh, 88px); }
+.hero h1 { font-size: clamp(3rem, 9vw, 7.6rem); font-stretch: 125%; font-weight: 800; line-height: .92; letter-spacing: -0.03em; max-width: 9ch; }
+
+/* Accueil : photo + présentation */
+.about { display: grid; grid-template-columns: minmax(200px, 340px) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.portrait { position: relative; }
+.portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+.portrait::after { content: ""; position: absolute; left: -14px; bottom: -14px; width: 46%; height: 6px; background: var(--blue); }
+.tinted { background: var(--tint); }
+.about.no-img, .block.no-img { grid-template-columns: minmax(0, 1fr); }
+
+/* Pages intérieures */
+.page-head { padding: clamp(64px, 11vw, 120px) 0 clamp(44px, 6vw, 64px); }
+.page-head h1 { position: relative; font-size: clamp(2.4rem, 7vw, 5.2rem); font-stretch: 125%; font-weight: 800; line-height: .95; letter-spacing: -0.025em; max-width: 15ch; }
+.page-head .flow { opacity: .5; }
+
+/* ---------- Contenu ---------- */
+.section { padding: clamp(56px, 9vw, 104px) 0; }
+.intro { font-size: 1.25rem; line-height: 1.6; max-width: 40em; }
+
+/* Un bloc = un titre + du texte, avec ou sans image.
+   .img-left  -> image à gauche   |   .img-right -> image à droite */
+.block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(48px, 7vw, 80px) 0; border-bottom: 1px solid var(--rule); }
+.block:last-child { border-bottom: 0; }
+.block.text-only { grid-template-columns: minmax(0, 1fr); }
+.block.text-only .text { max-width: 44em; }
+.block.img-left figure { order: -1; }
+.block h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); margin-bottom: 20px; }
+.block figure { margin: 0; }
+.block figure img { width: 100%; max-height: 560px; object-fit: cover; border-radius: 2px; }
+.block figure.doc img { object-fit: contain; background: var(--tint); border: 1px solid var(--rule); padding: 12px; max-height: 720px; }
+
+/* Vidéo */
+.pitch { max-width: 860px; }
+.pitch p { font-size: 1.15rem; }
+.video { position: relative; aspect-ratio: 16 / 9; background: var(--ink); border-radius: 2px; overflow: hidden; margin-top: 28px; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Mobilité */
+.countries { display: grid; gap: 20px; }
+.country { display: grid; grid-template-columns: 240px minmax(0, 1fr); background: var(--tint); border-left: 6px solid var(--blue); border-radius: 2px; }
+.country h2 { padding: 28px; font-size: clamp(1.5rem, 2.6vw, 2rem); font-stretch: 125%; font-weight: 800; border-right: 1px dashed var(--rule); }
+.country p { padding: 28px 32px; margin: 0; font-size: 1.05rem; }
+
+/* ---------- Pied de page ---------- */
+.site-footer { background: var(--ink); color: #fff; padding: clamp(64px, 10vw, 104px) 0 32px; }
+.footer-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; }
+.footer-grid h2 { font-size: clamp(2rem, 5vw, 3.4rem); font-stretch: 125%; font-weight: 800; }
+.footer-contact h3 { font-size: 1.1rem; margin-bottom: 12px; }
+.footer-contact p { font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,.78); margin: 0; }
+.footer-contact a { color: #fff; }
+.footer-bottom { margin-top: 64px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.15); font-size: .85rem; color: rgba(255,255,255,.6); }
+
+/* ---------- Tablette & téléphone ---------- */
+@media (max-width: 1200px) {
+  .nav-toggle { display: block; }
+  .site-nav { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--blue); padding: 8px 0 16px; border-bottom: 1px solid rgba(255,255,255,.18); }
+  .nav-open .site-nav { display: flex; }
+  .site-nav a { padding: 14px clamp(20px, 5vw, 48px); border-radius: 0; font-size: 1rem; }
+  .site-nav a[aria-current="page"]::after { left: 0; right: auto; top: 10px; bottom: 10px; width: 4px; height: auto; }
+}
+@media (max-width: 800px) {
+  .about, .block, .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .portrait { max-width: 280px; }
+  .block.img-left figure { order: 0; }
+  .block figure { order: 2; }
+  .country { grid-template-columns: minmax(0, 1fr); }
+  .country h2 { border-right: 0; border-bottom: 1px dashed var(--rule); padding-bottom: 16px; }
+}
+@media (max-width: 520px) { body { font-size: 1.05rem; } }
+
+/* Respecte le réglage "réduire les animations" */
+@media (prefers-reduced-motion: reduce) {
+  .flow .streams path, .flow .foil { animation: none; stroke-dashoffset: 0; opacity: 1; }
+  .flow .streams path { opacity: .35; }
+}
+.section .wrap > .block:first-of-type { padding-top: 0; }
