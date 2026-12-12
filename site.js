@@ -26,6 +26,7 @@ const ONGLETS = [
 /* ---------------------------------------------------------
    Tu n'as normalement pas besoin de toucher la suite.
    --------------------------------------------------------- */
+document.documentElement.classList.add("js");
 const pageActuelle = location.pathname.split("/").pop() || "index.html";
 const tel = INFOS.telephone.replace(/\s/g, "");
 
@@ -33,11 +34,8 @@ const header = document.getElementById("site-header");
 if (header) {
   header.className = "site-header";
   header.innerHTML = `
-    <div class="masthead">
+    <div class="bar">
       <a class="brand" href="index.html">${INFOS.nom}</a>
-      <div class="tagline">${INFOS.sousTitre}</div>
-    </div>
-    <div class="navbar">
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         ${ONGLETS.map(([nom, href]) =>
@@ -81,8 +79,17 @@ document.querySelectorAll("img").forEach((img) => {
     } else {
       img.removeEventListener("error", onErr);
       (img.closest("figure") || img).style.display = "none";
-      img.closest(".block, .home")?.classList.add("no-img");
+      img.closest(".block, .hero")?.classList.add("no-img");
     }
   });
   if (img.complete && img.naturalWidth === 0) img.dispatchEvent(new Event("error"));
 });
+
+/* Apparition des images au défilement */
+const figures = document.querySelectorAll(".block figure");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  figures.forEach((f) => { f.classList.add("reveal"); io.observe(f); });
+}

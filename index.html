@@ -7,22 +7,26 @@
   <meta name="description" content="Portfolio of Pablo Vergnes, engineering student at ENSEEIHT (Toulouse INP), aiming for a career in aeronautics.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <!-- Le menu et le bas de page sont ajoutés automatiquement : modifie-les dans site.js -->
   <header id="site-header"></header>
 
   <main>
-    <section class="wrap home">
-      <figure class="print"><img src="images/photo.webp" data-orig="https://dvqlxo2m2q99q.cloudfront.net/000_clients/4226447/page/w1000-photo-professionnelle-c85116.webp" alt="Portrait of Pablo Vergnes" loading="lazy"></figure>
-      <div>
-        <h1>Welcome to my portfolio!</h1>
+    <section class="hero">
+      <figure class="hero-photo"><img src="images/photo.webp" data-orig="https://dvqlxo2m2q99q.cloudfront.net/000_clients/4226447/page/w1000-photo-professionnelle-c85116.webp" alt="Portrait of Pablo Vergnes" loading="lazy"></figure>
+      <div class="hero-text">
+        <h1><span class="line"><span>Pablo</span></span><span class="line"><span>Vergnes</span></span></h1>
+        <h2>Welcome to my portfolio!</h2>
         <!-- ✏️ Ton texte de présentation -->
-        <p class="lede">Hello, I'm Pablo Vergnes. I am 20 and in my second year of engineering school at ENSEEIHT, in the Electronics, Electrical Energy and Automation department (Energy track). My passion for science drew me to aeronautics, the field I now want to specialise and work in.</p>
-        <p>In this portfolio you will find everything you need to know about me: my projects, achievements, skills and even my hobbies.</p>
-        <div class="home-actions">
+        <div class="lede">
+          <p>Hello, I'm Pablo. I am 20 and in my second year of engineering school at ENSEEIHT, in the Electronics, Electrical Energy and Automation department (Energy track). My passion for science drew me to aeronautics, the field I now want to specialise and work in.</p>
+          <p>In this portfolio you will find everything you need to know about me: my projects, achievements, skills and even my hobbies.</p>
+        </div>
+        <div class="hero-actions">
           <a class="btn" href="career-development.html">View my CV</a>
           <a class="btn ghost" href="#pitch">Watch my pitch</a>
         </div>
@@ -32,8 +36,10 @@
     <!-- Vidéo : pour en changer, remplace le numéro 1132509215 (2 fois) par celui de ta nouvelle vidéo Vimeo -->
     <section class="pitch" id="pitch">
       <div class="wrap">
-        <h2>My elevator pitch</h2>
-        <p>A short video about who I am, my experiences and my future ambitions. You can also watch it on <a href="https://vimeo.com/1132509215" target="_blank" rel="noopener">Vimeo</a>. Feel free to ask me for more details. Enjoy watching!</p>
+        <div>
+          <h2>My elevator pitch</h2>
+          <p>A short video about who I am, my experiences and my future ambitions. You can also watch it on <a href="https://vimeo.com/1132509215" target="_blank" rel="noopener">Vimeo</a>. Feel free to ask me for more details. Enjoy watching!</p>
+        </div>
         <div class="video">
           <iframe src="https://player.vimeo.com/video/1132509215" title="Elevator pitch - Pablo Vergnes" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
         </div>
