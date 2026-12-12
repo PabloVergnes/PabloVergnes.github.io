@@ -117,15 +117,15 @@ main > section:not([class]) > .wrap > .countries { margin: clamp(64px, 9vw, 120p
 .js .hero h1 .line:nth-child(2) > span { animation-delay: .12s; }
 .js .hero h2, .js .hero .lede, .js .hero-actions { opacity: 0; animation: fade .9s var(--ease) .55s forwards; }
 .js .hero-photo img { transform: scale(1.08); animation: settle 1.8s var(--ease) forwards; }
-.js .reveal { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s var(--ease); }
-.js .reveal.in { clip-path: inset(0 0 0 0); }
+.js .reveal img { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s var(--ease); }
+.js .reveal.in img { clip-path: inset(0 0 0 0); }
 @keyframes rise { to { transform: none; } }
 @keyframes fade { to { opacity: 1; } }
 @keyframes settle { to { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .hero h1 .line > span, .js .hero h2, .js .hero .lede, .js .hero-actions, .js .hero-photo img { animation: none; transform: none; opacity: 1; }
-  .js .reveal { clip-path: none; transition: none; }
+  .js .reveal img { clip-path: none; transition: none; }
 }
 
 /* ---------- Tablette & téléphone ---------- */
