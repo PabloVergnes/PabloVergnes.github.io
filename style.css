@@ -189,3 +189,22 @@ main > section:not([class]) > .wrap > .countries { margin: clamp(72px, 10vw, 140
 }
 .hero.no-img .hero-name { position: relative; left: auto; right: auto; top: auto; bottom: auto; order: -1; padding: 48px clamp(28px, 6vw, 110px) 0; white-space: normal; }
 .hero.no-img .hero-text { padding-bottom: 64px; }
+
+/* ---------- Ajouts : disponibilité, infos, chiffres clés ---------- */
+.available { background: var(--white); border-bottom: 1px solid var(--line); }
+.available .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 28px; }
+.available p { margin: 0; font-size: 1.1rem; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
+.available strong { font-family: var(--display); font-weight: 500; font-size: 1.7rem; color: var(--petrol); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #2f9e6e; box-shadow: 0 0 0 0 rgba(47, 158, 110, .5); animation: pulse 2.4s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(47, 158, 110, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 158, 110, 0); } }
+.block .meta { font-size: .88rem !important; font-weight: 600; letter-spacing: .02em; color: var(--muted) !important; margin: -12px 0 22px; }
+.block .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.block .text > .btn { margin-top: 28px; }
+.block figure.doc a { display: block; }
+.facts { display: grid; grid-template-columns: minmax(130px, 200px) minmax(0, 1fr); margin: 0; border-top: 1px solid var(--line); }
+.facts dt, .facts dd { margin: 0; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.facts dt { font-family: var(--display); font-size: 1.6rem; color: var(--petrol); line-height: 1.2; padding-right: 24px; }
+.facts dd { color: #2c3436; line-height: 1.9; }
+.facts strong { color: var(--ink); font-weight: 600; }
+@media (max-width: 640px) { .facts { grid-template-columns: minmax(0, 1fr); } .facts dt { padding-bottom: 0; border-bottom: 0; } }
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }

@@ -6,7 +6,7 @@ const INFOS = {
   nom: "Pablo Vergnes",
   email: "pablo.vergnes@etu.toulouse-inp.fr",
   telephone: "+33 6 77 22 19 02",
-  adresse: "6 Rue Victor Hugo<br>31000 Toulouse, France",
+  adresse: "Toulouse, France",
   linkedin: "https://www.linkedin.com/in/pablo-vergnes/",
 };
 
