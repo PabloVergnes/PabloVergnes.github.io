@@ -10,23 +10,33 @@ const INFOS = {
   linkedin: "https://www.linkedin.com/in/pablo-vergnes/",
 };
 
-/* ✏️ LES ONGLETS DU MENU : [nom affiché, fichier]
-   Pour ajouter un onglet : ajoute une ligne ici + crée le fichier .html
-   (copie une page existante et change le contenu). */
+/* ✏️ LES ONGLETS DU MENU : [nom en anglais, nom en français, fichier]
+   La version française de chaque page est dans le dossier fr/ (même nom de fichier).
+   Pour ajouter un onglet : ajoute une ligne ici + crée le fichier .html dans les deux langues. */
 const ONGLETS = [
-  ["Welcome", "index.html"],
-  ["Engineering courses", "engineering-course.html"],
-  ["International Mobility", "international-mobility.html"],
-  ["Sustainability & Civic Engagement", "sustainability-civic-engagement.html"],
-  ["Sports & Activities", "sport-other-activities.html"],
-  ["Career Development", "career-development.html"],
+  ["Welcome", "Accueil", "index.html"],
+  ["Engineering courses", "Parcours ingénieur", "engineering-course.html"],
+  ["International Mobility", "Mobilité internationale", "international-mobility.html"],
+  ["Sustainability & Civic Engagement", "Développement durable & engagement", "sustainability-civic-engagement.html"],
+  ["Sports & Activities", "Sports & activités", "sport-other-activities.html"],
+  ["Career Development", "Projet professionnel", "career-development.html"],
 ];
+
+/* ✏️ Textes communs aux pages, dans les deux langues */
+const TXT = {
+  en: { next: "Next", back: "Back to the start", thanks: "Thank you for your time!", contact: "My contact details", phone: "Phone", email: "Email", rights: "All rights reserved.", menu: "Menu", close: "Close", other: "FR", otherLabel: "Version française" },
+  fr: { next: "Suivant", back: "Retour au début", thanks: "Merci pour votre temps\u00a0!", contact: "Mes coordonnées", phone: "Téléphone", email: "E-mail", rights: "Tous droits réservés.", menu: "Menu", close: "Fermer", other: "EN", otherLabel: "English version" },
+};
 
 /* ---------------------------------------------------------
    Tu n'as normalement pas besoin de toucher la suite.
    --------------------------------------------------------- */
 document.documentElement.classList.add("js");
+const FR = /\/fr\//.test(location.pathname);
+const T = FR ? TXT.fr : TXT.en;
+const nomOnglet = (o) => (FR ? o[1] : o[0]);
 const pageActuelle = location.pathname.split("/").pop() || "index.html";
+const autreLangue = (FR ? "../" : "fr/") + pageActuelle;
 const tel = INFOS.telephone.replace(/\s/g, "");
 const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -37,33 +47,37 @@ if (header) {
   header.innerHTML = `
     <div class="bar">
       <a class="brand" href="index.html">${INFOS.nom}</a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav class="site-nav" id="site-nav" aria-label="Main">
-        ${ONGLETS.map(([nom, href]) =>
-          `<a href="${href}"${href === pageActuelle ? ' aria-current="page"' : ""}>${nom}</a>`).join("")}
-      </nav>
+      <div class="bar-right">
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          ${ONGLETS.map((o) =>
+            `<a href="${o[2]}"${o[2] === pageActuelle ? ' aria-current="page"' : ""}>${nomOnglet(o)}</a>`).join("")}
+        </nav>
+        <a class="lang" href="${autreLangue}" hreflang="${FR ? "en" : "fr"}" title="${T.otherLabel}">${T.other}</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">${T.menu}</button>
+      </div>
     </div>`;
   const btn = header.querySelector(".nav-toggle");
   btn.addEventListener("click", () => {
     const open = document.body.classList.toggle("nav-open");
     btn.setAttribute("aria-expanded", open);
-    btn.textContent = open ? "Close" : "Menu";
+    btn.textContent = open ? T.close : T.menu;
   });
 }
 
 /* Bandeau défilant sous l'accueil (reprend les onglets) */
 const hero = document.querySelector(".hero");
 if (hero) {
-  const liens = ONGLETS.slice(1).map(([nom, href]) => `<a href="${href}">${nom}</a>`).join("");
+  const liens = ONGLETS.slice(1).map((o) => `<a href="${o[2]}">${nomOnglet(o)}</a>`).join("");
   hero.insertAdjacentHTML("afterend", `<nav class="marquee" aria-label="Sections"><div class="marquee-track">${liens}${liens}</div></nav>`);
 }
 
 /* Lien "chapitre suivant" en bas de chaque page */
 const footer = document.getElementById("site-footer");
-const i = ONGLETS.findIndex(([, href]) => href === pageActuelle);
+const i = ONGLETS.findIndex((o) => o[2] === pageActuelle);
 if (footer && i >= 0) {
-  const [nom, href] = ONGLETS[(i + 1) % ONGLETS.length];
-  const label = i === ONGLETS.length - 1 ? "Back to the start" : "Next";
+  const suivant = ONGLETS[(i + 1) % ONGLETS.length];
+  const nom = nomOnglet(suivant), href = suivant[2];
+  const label = i === ONGLETS.length - 1 ? T.back : T.next;
   footer.insertAdjacentHTML("beforebegin", `<a class="next" href="${href}"><div class="wrap"><small>${label}</small><strong>${nom}</strong><div class="bar-line"></div></div></a>`);
 }
 
@@ -73,18 +87,18 @@ if (footer) {
   footer.innerHTML = `
     <div class="wrap">
       <div class="footer-grid">
-        <h2>Thank you for your time!</h2>
+        <h2>${T.thanks}</h2>
         <div class="footer-contact">
-          <h3>My contact details</h3>
+          <h3>${T.contact}</h3>
           <p>
             ${INFOS.adresse}<br>
-            Phone: <a href="tel:${tel}">${INFOS.telephone}</a><br>
-            Email: <a href="mailto:${INFOS.email}">${INFOS.email}</a><br>
+            ${T.phone}: <a href="tel:${tel}">${INFOS.telephone}</a><br>
+            ${T.email}: <a href="mailto:${INFOS.email}">${INFOS.email}</a><br>
             <a href="${INFOS.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
           </p>
         </div>
       </div>
-      <div class="footer-bottom">© Portfolio ${INFOS.nom}. All rights reserved.</div>
+      <div class="footer-bottom">© Portfolio ${INFOS.nom}. ${T.rights}</div>
     </div>`;
 }
 

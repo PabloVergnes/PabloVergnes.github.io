@@ -1,14 +1,16 @@
 # Portfolio de Pablo Vergnes
 
-Site en ligne : https://pablovergnes.github.io
+Site en ligne : https://pablovergnes.github.io (anglais) et https://pablovergnes.github.io/fr/ (français)
 
 ## Modifier le site
 
 | Je veux… | Où |
 |---|---|
-| Changer un texte | Le fichier `.html` de la page → crayon ✏️ sur GitHub → **Commit changes** |
+| Changer un texte (anglais) | Le fichier `.html` de la page → crayon ✏️ sur GitHub → **Commit changes** |
+| Changer un texte (français) | Le même fichier dans le dossier `fr/` |
 | Changer mes coordonnées (bas de page) | `site.js`, tout en haut (`INFOS`) |
-| Renommer un onglet | `site.js`, liste `ONGLETS` |
+| Renommer un onglet | `site.js`, liste `ONGLETS` (nom anglais, nom français) |
+| Textes du menu et du bas de page dans les 2 langues | `site.js`, objet `TXT` |
 | Changer le bandeau « Open to internships » | `index.html`, section `available` |
 | Changer une image ou un PDF | Dossier `images/` → **Add file → Upload files**, avec le **même nom** |
 | Ajouter un bloc | Copier-coller un `<article class="block …">` entier et changer le texte |

@@ -208,3 +208,8 @@ main > section:not([class]) > .wrap > .countries { margin: clamp(72px, 10vw, 140
 .facts strong { color: var(--ink); font-weight: 600; }
 @media (max-width: 640px) { .facts { grid-template-columns: minmax(0, 1fr); } .facts dt { padding-bottom: 0; border-bottom: 0; } }
 @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+
+/* ---------- Bouton de langue FR / EN ---------- */
+.bar-right { display: flex; align-items: center; gap: 22px; }
+.lang { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; color: var(--white); text-decoration: none; font-size: .78rem; font-weight: 600; letter-spacing: .04em; transition: background .3s, color .3s; }
+.lang:hover { background: var(--white); color: var(--petrol); }
