@@ -22,8 +22,8 @@ Si l'ancienne version s'affiche encore : **Ctrl+Maj+R** (ou **Cmd+Maj+R** sur Ma
 
 ## Fichiers du dossier `images/`
 
-`photo.jpg` (accueil), `tipe.jpg`, `volunteer.jpg`, `climate-fresk.png`, `4l-trophy-poster.png`,
-`entrepreneurship.jpg`, `table-tennis.jpg`, `cv-en.jpg` / `cv-en.pdf`, `cv-fr.jpg` / `cv-fr.pdf`,
-`civic-certificate.pdf`, `og.jpg` (aperçu quand on partage le lien).
+`photo.jpg` (accueil), `tipe.jpg`, `volunteer.jpg`, `climate-fresk.jpg`, `4l-trophy-poster.jpg`,
+`entrepreneurship.jpg`, `table-tennis.jpg`, `flag-se.jpg` / `flag-us.jpg` / `flag-es.jpg` (drapeaux),
+`cv-en.jpg` / `cv-en.pdf`, `cv-fr.jpg` / `cv-fr.pdf`, `civic-certificate.pdf`, `og.jpg` (aperçu quand on partage le lien).
 
-Tant qu'une image n'est pas dans `images/`, le site va la chercher sur l'ancien Portfoliobox.
+Toutes les images sont hébergées ici : le site ne dépend plus de Portfoliobox.
