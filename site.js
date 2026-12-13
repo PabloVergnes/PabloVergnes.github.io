@@ -157,3 +157,25 @@ if (!calme) {
   };
   document.head.appendChild(s);
 }
+
+/* Drapeaux des pays (page Mobilité) : dessinés en SVG, ajoutés automatiquement
+   grâce à data-flag="se" / "us" / "es" sur chaque <article class="country"> */
+function drapeau(code) {
+  if (code === "se") return `<svg viewBox="0 0 16 10" preserveAspectRatio="xMinYMid slice"><rect width="16" height="10" fill="#006aa7"/><rect x="5" width="2" height="10" fill="#fecc02"/><rect y="4" width="16" height="2" fill="#fecc02"/></svg>`;
+  if (code === "es") return `<svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="3" height="2" fill="#aa151b"/><rect y=".5" width="3" height="1" fill="#f1bf00"/></svg>`;
+  if (code === "us") {
+    let r = "";
+    for (let k = 0; k < 13; k++) r += `<rect y="${k * 10}" width="247" height="10" fill="${k % 2 ? "#fff" : "#b22234"}"/>`;
+    let e = "";
+    for (let row = 0; row < 9; row++) {
+      const n = row % 2 ? 5 : 6;
+      for (let c = 0; c < n; c++) e += `<use href="#st" x="${(row % 2 ? 16.47 : 8.23) + c * 16.47}" y="${5.38 + row * 5.38}"/>`;
+    }
+    return `<svg viewBox="0 0 247 130" preserveAspectRatio="xMinYMin slice"><defs><path id="st" d="M0,-2.8 L.82,-.89 2.66,-.87 1.33,.34 1.65,2.27 0,1.1 -1.65,2.27 -1.33,.34 -2.66,-.87 -.82,-.89Z" fill="#fff"/></defs>${r}<rect width="98.8" height="70" fill="#3c3b6e"/>${e}</svg>`;
+  }
+  return "";
+}
+document.querySelectorAll(".country[data-flag]").forEach((c) => {
+  const svg = drapeau(c.dataset.flag);
+  if (svg) c.insertAdjacentHTML("afterbegin", `<div class="flag" aria-hidden="true">${svg}</div>`);
+});
