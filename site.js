@@ -109,7 +109,10 @@ if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { threshold: 0, rootMargin: "0px 0px -8% 0px" });
-  figures.forEach((f) => { f.classList.add("reveal"); io.observe(f); });
+  figures.forEach((f) => {
+    f.querySelectorAll("img").forEach((im) => { im.loading = "eager"; });
+    f.classList.add("reveal"); io.observe(f);
+  });
 }
 
 /* Effet de profondeur (parallaxe légère) sur les photos */
