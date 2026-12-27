@@ -360,3 +360,22 @@ main > section:not([class]) > .wrap > .countries { margin: clamp(72px, 10vw, 140
   .roadmap li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-left: 30px; }
   .roadmap li::before { left: 0; top: 22px; }
 }
+
+/* Sommaire PPP collant + employeurs + logo discret */
+.ppp-nav { position: sticky; top: 76px; z-index: 20; box-shadow: 0 10px 24px -22px rgba(11, 31, 58, .5); }
+.ppp-nav .wrap { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-top: 14px; padding-bottom: 14px; }
+.ppp-nav .wrap::-webkit-scrollbar { display: none; }
+.ppp-nav a { white-space: nowrap; flex: none; }
+.ppp-nav a.on { background: var(--petrol); border-color: var(--petrol); color: var(--white); }
+.ppp section[id], .ppp[id] { scroll-margin-top: 150px; }
+.ppp h3.sub { margin: clamp(48px, 6vw, 80px) 0 24px; }
+.employers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.employers > div { background: var(--white); padding: 24px 24px 26px; }
+.employers h4 { margin: 0 0 10px; font-size: .8rem; font-weight: 600; color: var(--muted); }
+.employers p { margin: 0 0 10px; font-family: var(--display); font-size: 1.35rem; line-height: 1.2; color: var(--petrol); }
+.employers span { font-size: .88rem; line-height: 1.5; color: #2c3436; }
+.trio > article p:only-of-type, .trio > article .label + p { margin-top: 0; }
+.block figure img[src*="climate-fresk"] { max-width: 300px; margin: 0 auto; display: block; object-fit: contain; filter: saturate(.85); }
+.block figure:has(img[src*="climate-fresk"]) { background: var(--white); border: 1px solid var(--line); padding: 36px; display: flex; align-items: center; justify-content: center; }
+@media (max-width: 1100px) { .employers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .employers { grid-template-columns: minmax(0, 1fr); } .ppp-nav { top: 64px; } }

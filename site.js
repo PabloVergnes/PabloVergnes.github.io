@@ -165,3 +165,24 @@ const racine = FR ? "../" : "";
 document.querySelectorAll(".country[data-flag]").forEach((c) => {
   c.insertAdjacentHTML("afterbegin", `<div class="flag" aria-hidden="true"><img src="${racine}images/flag-${c.dataset.flag}.jpg" alt=""></div>`);
 });
+
+/* Sommaire de la page PPP : surligne la section en cours */
+(() => {
+  const nav = document.querySelector(".ppp-nav");
+  if (!nav || !("IntersectionObserver" in window)) return;
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const map = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+  const seen = new Set();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)));
+    const current = links.map((a) => a.getAttribute("href").slice(1)).find((id) => seen.has(id));
+    links.forEach((a) => a.classList.remove("on"));
+    if (current) {
+      const a = map.get(current);
+      a.classList.add("on");
+      const w = nav.querySelector(".wrap");
+      w.scrollTo({ left: a.offsetLeft - w.clientWidth / 2 + a.clientWidth / 2, behavior: "smooth" });
+    }
+  }, { rootMargin: "-160px 0px -55% 0px" });
+  map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+})();
