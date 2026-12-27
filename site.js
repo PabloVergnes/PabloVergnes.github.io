@@ -175,7 +175,7 @@ document.querySelectorAll(".country[data-flag]").forEach((c) => {
   const seen = new Set();
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => (e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)));
-    const current = links.map((a) => a.getAttribute("href").slice(1)).find((id) => seen.has(id));
+    const current = links.map((a) => a.getAttribute("href").slice(1)).filter((id) => seen.has(id)).pop();
     links.forEach((a) => a.classList.remove("on"));
     if (current) {
       const a = map.get(current);
@@ -183,6 +183,6 @@ document.querySelectorAll(".country[data-flag]").forEach((c) => {
       const w = nav.querySelector(".wrap");
       w.scrollTo({ left: a.offsetLeft - w.clientWidth / 2 + a.clientWidth / 2, behavior: "smooth" });
     }
-  }, { rootMargin: "-160px 0px -55% 0px" });
+  }, { rootMargin: "-170px 0px -60% 0px" });
   map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 })();
