@@ -19,7 +19,7 @@ const ONGLETS = [
   ["International Mobility", "Mobilité internationale", "international-mobility.html"],
   ["Sustainability & Civic Engagement", "Développement durable & engagement", "sustainability-civic-engagement.html"],
   ["Sports & Activities", "Sports & activités", "sport-other-activities.html"],
-  ["Career Development", "Projet professionnel", "career-development.html"],
+  ["PPP Career Project", "Projet professionnel (PPP)", "career-development.html"],
 ];
 
 /* ✏️ Textes communs aux pages, dans les deux langues */

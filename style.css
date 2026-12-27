@@ -241,3 +241,118 @@ main > section:not([class]) > .wrap > .countries { margin: clamp(72px, 10vw, 140
 .country:hover .flag::after { transform: translateX(110%); }
 .country:hover .flag img { transform: scale(1.07); }
 @media (prefers-reduced-motion: reduce) { .flag::after { display: none; } }
+
+/* =========================================================
+   PROJET PROFESSIONNEL (PPP) & MOBILITÉ : composants
+   ========================================================= */
+/* Sommaire de la page PPP */
+.ppp-nav { border-bottom: 1px solid var(--line); background: var(--white); }
+.ppp-nav .wrap { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 26px; padding-bottom: 26px; }
+.ppp-nav a { font-size: .92rem; font-weight: 500; padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--petrol); background: var(--paper); transition: background .3s, color .3s, border-color .3s; }
+.ppp-nav a:hover, .ppp-nav a:focus-visible { background: var(--petrol); border-color: var(--petrol); color: var(--white); }
+
+/* Une section de la page */
+.ppp { padding: clamp(72px, 9vw, 130px) 0; }
+.ppp + .ppp, .ppp-nav + .ppp { border-top: 1px solid var(--line); }
+.ppp-nav + .ppp { border-top: 0; }
+.ppp h2 { font-size: clamp(2.6rem, 5vw, 4.2rem); margin-bottom: 26px; }
+.ppp h3 { font-size: clamp(1.6rem, 2.4vw, 2rem); line-height: 1.1; }
+.ppp .intro { max-width: 44em; font-size: 1.14rem; color: var(--ink); margin: 0 0 clamp(36px, 5vw, 64px); }
+.ppp p { color: #2c3436; }
+.ppp .note { font-size: .9rem; color: var(--muted); }
+.ppp sup a, .ref { text-decoration: none; font-size: .78em; font-weight: 600; }
+.ppp .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 80px); }
+.ppp .cols p:first-child { margin-top: 0; }
+
+/* Schéma du métier visé */
+.jobmap { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 24vw, 300px) minmax(0, 1fr); grid-template-areas: "hard core soft" "exp core mob"; gap: 34px clamp(40px, 6vw, 90px); align-items: center; }
+.jm-core { grid-area: core; aspect-ratio: 1; border-radius: 50%; background: var(--petrol); color: var(--white); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 30px; position: relative; box-shadow: 0 40px 80px -40px rgba(11, 31, 58, .6); outline: 1px solid var(--petrol); outline-offset: 12px; }
+.jm-core small { font-size: .8rem; letter-spacing: .04em; color: var(--mist); }
+.jm-core strong { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 2.8vw, 2.5rem); line-height: 1; margin: 10px 0; }
+.jm-core em { font-style: normal; font-size: .88rem; line-height: 1.5; color: rgba(255,255,255,.85); }
+.jm-branch { position: relative; background: var(--white); border: 1px solid var(--line); padding: 26px 28px; }
+.jm-branch::after { content: ""; position: absolute; top: 50%; width: clamp(40px, 6vw, 90px); border-top: 1px solid var(--petrol); }
+.jm-hard, .jm-exp { text-align: left; }
+.jm-hard::after, .jm-exp::after { left: 100%; }
+.jm-soft::after, .jm-mob::after { right: 100%; }
+.jm-hard { grid-area: hard; } .jm-soft { grid-area: soft; } .jm-exp { grid-area: exp; } .jm-mob { grid-area: mob; }
+.jm-branch h3 { margin-bottom: 12px; }
+.jm-branch ul { margin: 0; padding: 0; list-style: none; }
+.jm-branch li { padding: 7px 0; border-top: 1px solid var(--line); font-size: .95rem; line-height: 1.5; color: #2c3436; }
+.jm-branch li span { display: block; font-size: .8rem; color: var(--muted); }
+
+/* Frise chronologique */
+.roadmap { list-style: none; margin: 0; padding: 0; position: relative; max-width: 900px; }
+.roadmap::before { content: ""; position: absolute; left: 172px; top: 8px; bottom: 8px; border-left: 1px solid var(--line); }
+.roadmap li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 46px; padding: 16px 0; position: relative; }
+.roadmap li::before { content: ""; position: absolute; left: 167px; top: 26px; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 1px solid var(--petrol); }
+.roadmap li.done::before { background: var(--petrol); }
+.roadmap li.now::before { background: #2f9e6e; border-color: #2f9e6e; box-shadow: 0 0 0 5px rgba(47, 158, 110, .18); }
+.roadmap time { font-weight: 600; font-size: .92rem; color: var(--petrol); padding-top: 4px; }
+.roadmap strong { display: block; font-family: var(--display); font-weight: 500; font-size: 1.55rem; line-height: 1.15; color: var(--ink); }
+.roadmap p { margin: 4px 0 0; font-size: .96rem; line-height: 1.6; }
+.roadmap .tag { display: inline-block; margin-left: 8px; font-family: var(--sans); font-size: .72rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--mist); color: var(--petrol); vertical-align: middle; }
+
+/* 3 plans (odyssées) et cartes génériques */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.trio > article { background: var(--paper); padding: clamp(28px, 3.4vw, 46px); }
+.trio .label { font-size: .85rem; font-weight: 600; color: var(--muted); margin: 0 0 14px; }
+.trio h3 { margin-bottom: 16px; }
+.trio p { font-size: .98rem; line-height: 1.7; }
+.trio ul { margin: 16px 0 0; padding-left: 18px; font-size: .93rem; line-height: 1.6; color: #2c3436; }
+.trio li + li { margin-top: 6px; }
+.trio > article.lead { background: var(--petrol); }
+.trio > article.lead h3, .trio > article.lead p, .trio > article.lead li { color: var(--white); }
+.trio > article.lead .label { color: var(--mist); }
+
+/* Chiffres clés */
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 60px); }
+.figure-item { border-top: 1px solid var(--petrol); padding: 22px 0 30px; }
+.figure-item b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(2.6rem, 4vw, 3.4rem); line-height: 1; color: var(--petrol); margin-bottom: 12px; }
+.figure-item p { margin: 0; font-size: .95rem; line-height: 1.6; }
+
+/* Documents à télécharger */
+.docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.doc-card { display: flex; flex-direction: column; gap: 6px; padding: 26px 26px 24px; background: var(--white); border: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: border-color .3s, transform .4s var(--ease); }
+.doc-card:hover { border-color: var(--petrol); transform: translateY(-3px); color: var(--ink); }
+.doc-card small { font-size: .78rem; font-weight: 600; color: var(--muted); }
+.doc-card strong { font-family: var(--display); font-weight: 500; font-size: 1.5rem; line-height: 1.15; color: var(--petrol); }
+.doc-card span { font-size: .9rem; color: #2c3436; line-height: 1.5; }
+
+/* Empreinte carbone */
+.carbon { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.carbon th, .carbon td { text-align: left; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.carbon th { font-size: .8rem; font-weight: 600; color: var(--muted); }
+.carbon td:last-child, .carbon th:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+.carbon tfoot td { font-weight: 600; color: var(--petrol); border-bottom: 0; font-size: 1.05rem; }
+.table-scroll { overflow-x: auto; }
+.gauge { margin: 40px 0 10px; }
+.gauge-bar { position: relative; height: 14px; background: var(--white); border: 1px solid var(--line); }
+.gauge-fill { position: absolute; inset: 0 auto 0 0; background: var(--petrol); }
+.gauge-fill.extra { background: repeating-linear-gradient(45deg, var(--mist) 0 6px, #e7eff9 6px 12px); }
+.gauge-legend { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; font-size: .88rem; color: var(--muted); }
+.gauge-legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; background: var(--petrol); }
+.gauge-legend i.extra { background: var(--mist); }
+
+/* Compteur de semaines */
+.weeks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 60px); margin-bottom: clamp(40px, 5vw, 64px); }
+
+/* Sources */
+.refs { margin: 0; padding-left: 0; list-style: none; counter-reset: r; font-size: .9rem; line-height: 1.6; color: #2c3436; }
+.refs li { counter-increment: r; display: grid; grid-template-columns: 44px minmax(0, 1fr); padding: 8px 0; border-top: 1px solid var(--line); scroll-margin-top: 110px; }
+.refs li::before { content: "[" counter(r) "]"; color: var(--petrol); font-weight: 600; }
+.refs li:target { background: var(--white); }
+
+@media (max-width: 1100px) { .figures, .weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 960px) {
+  .jobmap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "core" "hard" "soft" "exp" "mob"; }
+  .jm-core { width: min(300px, 80%); justify-self: center; }
+  .jm-branch::after { display: none; }
+  .trio, .ppp .cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .figures, .weeks { grid-template-columns: minmax(0, 1fr); }
+  .roadmap::before { left: 5px; }
+  .roadmap li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-left: 30px; }
+  .roadmap li::before { left: 0; top: 22px; }
+}
