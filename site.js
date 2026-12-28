@@ -24,8 +24,8 @@ const ONGLETS = [
 
 /* ✏️ Textes communs aux pages, dans les deux langues */
 const TXT = {
-  en: { next: "Next", back: "Back to the start", thanks: "Thank you for your time!", contact: "My contact details", phone: "Phone", email: "Email", rights: "All rights reserved.", credits: "Photo credits: table tennis match, Arthur. Remote-controlled cars, Photo7. Flags: own creation. Climate Fresk logo: La Fresque du Climat.", menu: "Menu", close: "Close", other: "FR", otherLabel: "Version française" },
-  fr: { next: "Suivant", back: "Retour au début", thanks: "Merci pour votre temps\u00a0!", contact: "Mes coordonnées", phone: "Téléphone", email: "E-mail", rights: "Tous droits réservés.", credits: "Crédits photo{NB}: match de tennis de table, Arthur. Voitures télécommandées, Photo7. Drapeaux{NB}: création personnelle. Logo Fresque du Climat{NB}: La Fresque du Climat.".replace(/\{NB\}/g, "\u00a0"), menu: "Menu", close: "Fermer", other: "EN", otherLabel: "English version" },
+  en: { next: "Next", back: "Back to the start", thanks: "Thank you for your time!", contact: "My contact details", phone: "Phone", email: "Email", rights: "All rights reserved.", credits: "Photo credits: table tennis match, Arthur. Remote-controlled cars and student party, Photo7. Flags: own creation. Climate Fresk logo: La Fresque du Climat.", menu: "Menu", close: "Close", other: "FR", otherLabel: "Version française" },
+  fr: { next: "Suivant", back: "Retour au début", thanks: "Merci pour votre temps\u00a0!", contact: "Mes coordonnées", phone: "Téléphone", email: "E-mail", rights: "Tous droits réservés.", credits: "Crédits photo{NB}: match de tennis de table, Arthur. Voitures télécommandées et soirée étudiante, Photo7. Drapeaux{NB}: création personnelle. Logo Fresque du Climat{NB}: La Fresque du Climat.".replace(/\{NB\}/g, "\u00a0"), menu: "Menu", close: "Fermer", other: "EN", otherLabel: "English version" },
 };
 
 /* ---------------------------------------------------------
