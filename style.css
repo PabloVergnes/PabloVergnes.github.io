@@ -379,3 +379,7 @@ main > section:not([class]) > .wrap > .countries { margin: clamp(72px, 10vw, 140
 .block figure:has(img[src*="climate-fresk"]) { background: var(--white); border: 1px solid var(--line); padding: 36px; display: flex; align-items: center; justify-content: center; }
 @media (max-width: 1100px) { .employers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .employers { grid-template-columns: minmax(0, 1fr); } .ppp-nav { top: 64px; } }
+
+/* Figures des projets de cours : schémas et courbes entiers, sur fond blanc */
+.block figure:has(img[src*="project-"]) { background: var(--white); border: 1px solid var(--line); padding: clamp(14px, 2vw, 26px); }
+.block figure img[src*="project-"] { object-fit: contain; max-height: 520px; }

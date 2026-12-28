@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -26,7 +26,7 @@
     <section class="page-head">
       <div class="wrap">
         <h1>Engineering courses</h1>
-        <p class="lede">Hands-on projects and industrial experience in mechanics, electrical engineering and automation.</p>
+        <p class="lede">Power electronics for the more-electric aircraft, hands-on projects and a first industrial experience.</p>
       </div>
     </section>
     <section>
@@ -55,6 +55,36 @@
             <p>It is the project closest to the job I am aiming for: an electrically powered vehicle, designed under strict safety constraints, where electrical energy, mechanics and teamwork meet.</p>
           </div>
           <figure><img src="images/kart.jpg" alt="The electric go-kart of the Karting Retrofit project" loading="lazy"></figure>
+        </article>
+        <article class="block img-right">
+          <div class="text">
+            <h2>Current control of a battery charger</h2>
+            <p class="meta">ENSEEIHT 3EA, December 2026</p>
+            <p>Design project in power converter design, with Lucas Pavan. We modelled a Buck battery charger in PLECS (100 V input, 48 V battery, 20 kHz switching), derived its transfer function and designed a PI current controller.</p>
+            <p>With a bandwidth of 2 kHz and an 84° phase margin, the current reaches its 20 A setpoint in under 1 ms with about 1% overshoot. We then studied the limits set by the PWM and added anti-windup and feed-forward. This is the kind of control used to manage batteries on board aircraft and satellites.</p>
+            <a class="btn ghost" href="images/summary-buck-current-control.pdf" target="_blank" rel="noopener">Read the 2-page summary (PDF, in French)</a>
+          </div>
+          <figure><img src="images/project-buck-current-control.png" alt="Current control loop of the Buck converter" loading="lazy"></figure>
+        </article>
+        <article class="block img-left">
+          <div class="text">
+            <h2>A 270 V DC on-board network for a more-electric aircraft</h2>
+            <p class="meta">ENSEEIHT 3EA, more-electric aircraft option, June 2026</p>
+            <p>Design project from the more-electric aircraft option, with Lucas Pavan. In PLECS, we simulated the whole chain: a 400 Hz alternator driven by the engine, a diode rectifier and filter feeding a 270 V DC bus, the loads, and a battery connected through a reversible chopper.</p>
+            <p>The filter brings the bus ripple down from 72.5 V to 0.46 V, and the battery acts as an energy buffer during load peaks, which would allow a smaller, lighter alternator. My first real project on aircraft electrification.</p>
+            <a class="btn ghost" href="images/report-aircraft-dc-network.pdf" target="_blank" rel="noopener">Read the report (PDF, in French)</a>
+          </div>
+          <figure><img src="images/project-aircraft-dc-network.png" alt="Simulated voltage and currents of the 270 V DC network" loading="lazy"></figure>
+        </article>
+        <article class="block img-right">
+          <div class="text">
+            <h2>Voltage inverter: from simulation to the lab bench</h2>
+            <p class="meta">ENSEEIHT 3EA, more-electric aircraft option, May 2026</p>
+            <p>Lab project in a team of three. We first compared full-wave and PWM control of an inverter in PLECS, then built and tested a real IGBT inverter on a lab bench (200 V DC input, LC filter, resistive load).</p>
+            <p>Measuring input and output power across the modulation range confirmed the theory and showed the real losses: switching and conduction losses in the IGBTs and Joule losses in the filter inductor.</p>
+            <a class="btn ghost" href="images/report-inverter-lab.pdf" target="_blank" rel="noopener">Read the report (PDF, in French)</a>
+          </div>
+          <figure><img src="images/project-inverter-lab.jpg" alt="Oscilloscope capture from the inverter lab session" loading="lazy"></figure>
         </article>
         <article class="block text-only">
           <div class="text">
@@ -87,6 +117,6 @@
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="site.js?v=9"></script>
+  <script src="site.js?v=10"></script>
 </body>
 </html>
